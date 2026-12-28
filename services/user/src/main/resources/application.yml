@@ -1,0 +1,43 @@
+server:
+  shutdown: graceful
+
+shop:
+  key-file: ${KEY_FILE:target/keys/jwt.json}
+  session-lifetime: 2h
+  # Browsers reject Secure cookies over plain http in some cases; turn this on behind https.
+  cookie-secure: ${COOKIE_SECURE:false}
+  admin:
+    email: ${ADMIN_EMAIL:admin@kedai.local}
+    password: ${ADMIN_PASSWORD:admin-local-only}
+
+spring:
+  application:
+    name: user
+  autoconfigure:
+    exclude: org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/users}
+    username: ${DB_USER:users}
+    password: ${DB_PASSWORD:users-local-only}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  cloud:
+    consul:
+      host: ${CONSUL_HOST:localhost}
+      discovery:
+        instance-id: ${spring.application.name}-${random.uuid}
+        prefer-ip-address: true
+        health-check-path: /actuator/health
+        health-check-interval: 5s
+        health-check-critical-timeout: 1m
+        tags:
+          - traefik.enable=true
+          - traefik.http.routers.user.rule=PathPrefix(`/api/auth`) || PathPrefix(`/api/profile`)
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
