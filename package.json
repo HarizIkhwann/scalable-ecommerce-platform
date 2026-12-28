@@ -1,0 +1,11 @@
+{
+  "name": "scalable-ecommerce-platform",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "lint": "node scripts/mvn.mjs spotless:check && npm --prefix web run lint",
+    "format": "node scripts/mvn.mjs spotless:apply",
+    "typecheck": "node scripts/mvn.mjs test-compile && npm --prefix web run typecheck",
+    "test": "node scripts/mvn.mjs verify && npm --prefix web test"
+  }
+}

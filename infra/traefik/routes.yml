@@ -1,0 +1,12 @@
+# The storefront is not a Consul service, so its route lives here.
+http:
+  routers:
+    web:
+      rule: PathPrefix(`/`)
+      priority: 1
+      service: web
+  services:
+    web:
+      loadBalancer:
+        servers:
+          - url: http://web:80

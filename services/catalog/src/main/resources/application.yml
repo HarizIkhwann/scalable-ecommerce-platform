@@ -1,0 +1,33 @@
+server:
+  shutdown: graceful
+
+spring:
+  application:
+    name: catalog
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/catalog}
+    username: ${DB_USER:catalog}
+    password: ${DB_PASSWORD:catalog-local-only}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  cloud:
+    consul:
+      host: ${CONSUL_HOST:localhost}
+      discovery:
+        # Unique per copy, so several copies of one service can register side by side.
+        instance-id: ${spring.application.name}-${random.uuid}
+        prefer-ip-address: true
+        health-check-path: /actuator/health
+        health-check-interval: 5s
+        health-check-critical-timeout: 1m
+        tags:
+          - traefik.enable=true
+          - traefik.http.routers.catalog.rule=PathPrefix(`/api/products`) || PathPrefix(`/api/categories`)
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
