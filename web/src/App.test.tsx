@@ -19,6 +19,7 @@ const mug = {
 
 function stubApi(status = 200) {
   const fetch = vi.fn(async (url: string) => {
+    if (url === '/api/auth/me') return new Response(null, { status: 401 });
     const body = url.startsWith('/api/categories')
       ? [{ slug: 'kitchen', name: 'Kitchen' }]
       : { items: [mug], total: 1, pageSize: 20 };

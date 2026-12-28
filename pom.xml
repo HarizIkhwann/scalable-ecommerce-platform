@@ -16,6 +16,7 @@
 
   <modules>
     <module>services/catalog</module>
+    <module>services/user</module>
   </modules>
 
   <properties>

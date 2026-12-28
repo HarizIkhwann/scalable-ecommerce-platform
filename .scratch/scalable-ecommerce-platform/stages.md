@@ -5,7 +5,7 @@ Spec: [spec.md](./spec.md). Each stage ends with `lint`, `typecheck` and `test` 
 | # | Stage | Requirements | Done |
 |---|---|---|---|
 | 1 | Skeleton and browsing: repository layout, root checks, Compose (Postgres, Consul, Traefik), Catalog service with seeded Products, storefront list, CI | R1, R2, R11, R39, R42 (browsing part) | yes |
-| 2 | Accounts: User service, sign-in, profile, token checks | R6–R10 | |
+| 2 | Accounts: User service, sign-in, profile, token checks | R6–R10 | yes |
 | 3 | Cart: Cart service on Redis, Cart screens | R13, R14 | |
 | 4 | Checkout: Order service, Reservations, Payment service with the fake provider, expiry, events over RabbitMQ | R15–R25, R28, R29, R45 | |
 | 5 | Stripe test mode, cancellation and refunds | R26, R27, R30–R33 | |
