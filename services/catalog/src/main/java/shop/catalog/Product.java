@@ -22,7 +22,10 @@ class Product {
   private Category category;
 
   private String imagePath;
+
+  @SuppressWarnings("UnusedVariable") // Read by the queries in ProductRepository.
   private boolean hidden;
+
   @Version private long version;
 
   protected Product() {}
