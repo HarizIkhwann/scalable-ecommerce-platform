@@ -3,9 +3,9 @@
   "private": true,
   "license": "MIT",
   "scripts": {
-    "lint": "node scripts/mvn.mjs spotless:check && npm --prefix web run lint",
+    "lint": "node scripts/mvn.mjs -Plint clean test-compile spotless:check checkstyle:check && npm --prefix web run lint",
     "format": "node scripts/mvn.mjs spotless:apply",
-    "typecheck": "node scripts/mvn.mjs test-compile && npm --prefix web run typecheck",
+    "typecheck": "node scripts/mvn.mjs -Dshop.build.dir=target/typecheck test-compile && npm --prefix web run typecheck",
     "test": "node scripts/mvn.mjs verify && npm --prefix web test"
   }
 }
